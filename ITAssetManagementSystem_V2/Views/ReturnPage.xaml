@@ -1,0 +1,154 @@
+﻿<Page x:Class="ITAssetManagementSystem_V2.Views.ReturnPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="720"
+      d:DesignWidth="1200"
+      Title="ReturnPage"
+      Background="#F3F6FA">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="White"
+                CornerRadius="18"
+                Padding="25">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18"
+                                  ShadowDepth="0"
+                                  Opacity="0.12"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Razduženje opreme"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"
+                           VerticalAlignment="Center"/>
+
+                <Button x:Name="BackButton"
+                        Grid.Column="1"
+                        Content="Nazad"
+                        Width="120"
+                        Height="40"
+                        Background="#E2E8F0"
+                        Foreground="#0F172A"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,25,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.2*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Margin="0,0,15,0"
+                    Background="White"
+                    CornerRadius="18"
+                    Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="0"
+                                      Opacity="0.10"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Aktivna zaduženja za razduženje"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#0F172A"
+                               Margin="0,0,0,15"/>
+
+                    <DataGrid x:Name="ReturnsDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              RowHeight="35"
+                              GridLinesVisibility="Horizontal"
+                              Background="White"
+                              BorderThickness="0"
+                              SelectionMode="Single">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Korisnik" Binding="{Binding User.FullName}" Width="180"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding User.Username}" Width="120"/>
+                            <DataGridTextColumn Header="Asset Tag" Binding="{Binding Equipment.AssetTag}" Width="110"/>
+                            <DataGridTextColumn Header="Oprema" Binding="{Binding Equipment.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Datum zaduženja" Binding="{Binding AssignedDate}" Width="160"/>
+                            <DataGridTextColumn Header="Napomena" Binding="{Binding Note}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Margin="15,0,0,0"
+                    Background="White"
+                    CornerRadius="18"
+                    Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="0"
+                                      Opacity="0.10"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <TextBlock Text="Razduži odabranu opremu"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#0F172A"
+                               Margin="0,0,0,20"/>
+
+                    <TextBlock Text="1. U tabeli lijevo označi aktivno zaduženje."
+                               FontSize="15"
+                               Foreground="#475569"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock Text="2. Klikni dugme ispod da vratiš opremu na status Available."
+                               FontSize="15"
+                               Foreground="#475569"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,20"/>
+
+                    <Button x:Name="ReturnEquipmentButton"
+                            Content="Razduži opremu"
+                            Height="45"
+                            Background="#2563EB"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Nakon razduženja zapis ostaje u historiji, ali više nije aktivan."
+                               FontSize="13"
+                               Foreground="#94A3B8"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>

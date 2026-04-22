@@ -1,0 +1,219 @@
+﻿<Page x:Class="ITAssetManagementSystem_V2.Views.AdminDashboardPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="720"
+      d:DesignWidth="1200"
+      Title="AdminDashboardPage"
+      Background="#F3F6FA">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+        Background="White"
+        CornerRadius="18"
+        Padding="25">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18"
+                          ShadowDepth="0"
+                          Opacity="0.12"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Admin Dashboard"
+                   FontSize="30"
+                   FontWeight="Bold"
+                   Foreground="#0F172A"
+                   VerticalAlignment="Center"/>
+                <Button x:Name="LogoutButton"
+        Grid.Column="1"
+        Content="Logout"
+        Width="120"
+        Height="40"
+        Background="#DC2626"
+        Foreground="White"
+        BorderThickness="0"
+        FontWeight="SemiBold"
+        Cursor="Hand"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,25,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Button x:Name="HistoryButton"
+Grid.Row="2"
+Margin="0,24,0,0"
+Background="Transparent"
+BorderThickness="0"
+Cursor="Hand">
+                <Border Background="White"
+    CornerRadius="18"
+    Padding="25" Width="438.95" Height="144">
+                    <Border.Effect>
+                        <DropShadowEffect BlurRadius="18"
+                      ShadowDepth="0"
+                      Opacity="0.10"/>
+                    </Border.Effect>
+
+                    <StackPanel>
+                        <TextBlock Text="Historija zaduženja"
+               FontSize="24"
+               FontWeight="Bold"
+               Foreground="#0F172A"
+               Margin="0,0,0,10"/>
+                        <TextBlock Text="Pregled svih aktivnih i završenih zaduženja kroz vrijeme."
+               FontSize="15"
+               Foreground="#64748B"
+               TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </Button>
+
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="UsersButton"
+        Grid.Column="0"
+        Margin="0,0,12,12"
+        Background="Transparent"
+        BorderThickness="0"
+        Cursor="Hand">
+                    <Border Background="White"
+            CornerRadius="18"
+            Padding="25" Height="140" Width="438.95">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18"
+                              ShadowDepth="0"
+                              Opacity="0.10"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Korisnici"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Pregled, dodavanje i upravljanje korisnicima sistema."
+                       FontSize="15"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button x:Name="EquipmentButton"
+        Grid.Column="1"
+        Margin="12,0,0,12"
+        Background="Transparent"
+        BorderThickness="0"
+        Cursor="Hand">
+                    <Border Background="White"
+            CornerRadius="18"
+            Padding="25" Height="140" Width="438.95">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18"
+                              ShadowDepth="0"
+                              Opacity="0.10"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Oprema"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Evidencija laptopa, monitora i ostale IT opreme."
+                       FontSize="15"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="AssignmentsButton"
+        Grid.Column="0"
+        Margin="0,12,12,0"
+        Background="Transparent"
+        BorderThickness="0"
+        Cursor="Hand">
+                    <Border Background="White"
+            CornerRadius="18"
+            Padding="25" Height="140">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18"
+                              ShadowDepth="0"
+                              Opacity="0.10"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Zaduženja"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Dodjela opreme korisnicima i pregled aktivnih zaduženja."
+                       FontSize="15"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+
+                <Button x:Name="ReturnsButton"
+        Grid.Column="1"
+        Margin="12,12,0,0"
+        Background="Transparent"
+        BorderThickness="0"
+        Cursor="Hand">
+                    <Border Background="White"
+            CornerRadius="18"
+            Padding="25" Height="140" Width="438.95">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="18"
+                              ShadowDepth="0"
+                              Opacity="0.10"/>
+                        </Border.Effect>
+
+                        <StackPanel>
+                            <TextBlock Text="Razduženje i status"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"
+                       Margin="0,0,0,10"/>
+                            <TextBlock Text="Razduženje opreme i pregled aktivnih statusa."
+                       FontSize="15"
+                       Foreground="#64748B"
+                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </Button>
+            </Grid>
+        </Grid>
+    </Grid>
+</Page>

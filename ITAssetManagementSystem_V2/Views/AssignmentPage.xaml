@@ -1,0 +1,166 @@
+﻿<Page x:Class="ITAssetManagementSystem_V2.Views.AssignmentPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="720"
+      d:DesignWidth="1200"
+      Title="AssignmentPage"
+      Background="#F3F6FA">
+
+    <Grid Margin="30">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="90"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="White"
+                CornerRadius="18"
+                Padding="25">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="18"
+                                  ShadowDepth="0"
+                                  Opacity="0.12"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Text="Zaduženja"
+                           FontSize="30"
+                           FontWeight="Bold"
+                           Foreground="#0F172A"
+                           VerticalAlignment="Center"/>
+
+                <Button x:Name="BackButton"
+                        Grid.Column="1"
+                        Content="Nazad"
+                        Width="120"
+                        Height="40"
+                        Background="#E2E8F0"
+                        Foreground="#0F172A"
+                        BorderThickness="0"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"/>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Row="1" Margin="0,25,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2.2*" />
+                <ColumnDefinition Width="1*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0"
+                    Margin="0,0,15,0"
+                    Background="White"
+                    CornerRadius="18"
+                    Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="0"
+                                      Opacity="0.10"/>
+                </Border.Effect>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Aktivna zaduženja"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="#0F172A"
+                               Margin="0,0,0,15"/>
+
+                    <DataGrid x:Name="AssignmentsDataGrid"
+                              Grid.Row="1"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              RowHeight="35"
+                              GridLinesVisibility="Horizontal"
+                              Background="White"
+                              BorderThickness="0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="60"/>
+                            <DataGridTextColumn Header="Korisnik" Binding="{Binding User.FullName}" Width="180"/>
+                            <DataGridTextColumn Header="Username" Binding="{Binding User.Username}" Width="120"/>
+                            <DataGridTextColumn Header="Asset Tag" Binding="{Binding Equipment.AssetTag}" Width="110"/>
+                            <DataGridTextColumn Header="Oprema" Binding="{Binding Equipment.Name}" Width="*"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Equipment.Status}" Width="100"/>
+                            <DataGridTextColumn Header="Datum zaduženja" Binding="{Binding AssignedDate}" Width="150"/>
+                            <DataGridTextColumn Header="Napomena" Binding="{Binding Note}" Width="140"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    Margin="15,0,0,0"
+                    Background="White"
+                    CornerRadius="18"
+                    Padding="20">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="18"
+                                      ShadowDepth="0"
+                                      Opacity="0.10"/>
+                </Border.Effect>
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock Text="Novo zaduženje"
+                                   FontSize="22"
+                                   FontWeight="Bold"
+                                   Foreground="#0F172A"
+                                   Margin="0,0,0,20"/>
+
+                        <TextBlock Text="Korisnik"
+                                   FontWeight="SemiBold"
+                                   Foreground="#334155"
+                                   Margin="0,0,0,6"/>
+                        <ComboBox x:Name="UserComboBox"
+                                  Height="36"
+                                  Margin="0,0,0,14"
+                                  DisplayMemberPath="FullName"/>
+
+                        <TextBlock Text="Oprema"
+                                   FontWeight="SemiBold"
+                                   Foreground="#334155"
+                                   Margin="0,0,0,6"/>
+                        <ComboBox x:Name="EquipmentComboBox"
+                                  Height="36"
+                                  Margin="0,0,0,14"
+                                  DisplayMemberPath="AssetTag"/>
+
+                        <TextBlock Text="Napomena"
+                                   FontWeight="SemiBold"
+                                   Foreground="#334155"
+                                   Margin="0,0,0,6"/>
+                        <TextBox x:Name="NoteTextBox"
+                                 Height="80"
+                                 TextWrapping="Wrap"
+                                 AcceptsReturn="True"
+                                 Margin="0,0,0,18"/>
+
+                        <Button x:Name="SaveAssignmentButton"
+                                Content="Zaduži opremu"
+                                Height="45"
+                                Background="#2563EB"
+                                Foreground="White"
+                                BorderThickness="0"
+                                FontWeight="Bold"
+                                Cursor="Hand"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Page>
