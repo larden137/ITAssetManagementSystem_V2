@@ -210,6 +210,29 @@ Pri određenim izmjenama modela, ako se koristi `EnsureCreated()` bez migracija,
 - email notifikacije
 - pagination i napredni filteri
 
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/Login.jpg)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/AdminHome.jpg)
+
+### Users Management
+![Users Management](screenshots/Admin_UsersView.jpg)
+
+### Equipment Management
+![Equipment Management](screenshots/Admin_EquipmentView.jpg)
+
+### Active Assigned Equipment
+![Active Assigned Equipment](screenshots/Admin_ActiveAssignedEq.jpg)
+
+### Returned Equipment List
+![Returned Equipment List](screenshots/Admin_ReturnedEquipmentList.jpg)
+
+### Assignment History
+![Assignment History](screenshots/Admin_AssignmentHistoryEq.jpg)
+
 ## Autor
 
-Projekat razvijen kao portfolio i praktični desktop sistem za evidenciju IT opreme.
+Projekat razvijen kao portfolio i praktični desktop sistem za evidenciju IT opreme (Fejsal Shakur).
